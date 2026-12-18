@@ -18,6 +18,12 @@ $$
 K\big(B(n+1)\mid B(n)\big)=O(1).
 $$
 
+| Result | Advice required |
+|---|---|
+| [Aaronson (2020)](https://www.scottaaronson.com/papers/bb.pdf#page=17) | $O(\log n)$ |
+| [Terris (2025)](https://tkterris.github.io/2025/03/13/evolving-busy-beavers.html) | $O(\log\log n)$ for almost all $n$ |
+| **Ours** | $O(1)$ **for every $n$** |
+
 [Proof](EvolvingBeavers/README.md) · [Arbitrary jumps](EvolvingBeavers/Jumps.md) · [Lean](EvolvingBeavers/ConstantAdvice.lean#L1182)
 
 ---
