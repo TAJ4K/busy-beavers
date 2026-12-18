@@ -12,7 +12,7 @@ $$
 
 ## Evolving Beavers
 
-For [bit programs](https://www.scottaaronson.com/papers/bb.pdf#page=19) in an optimal prefix-free language, constant advice suffices at every length.
+In an optimal prefix-free language, constant advice suffices to get the [next runtime record](https://www.scottaaronson.com/papers/bb.pdf#page=19) at every bit length.
 
 $$
 K\big(B(n+1)\mid B(n)\big)=O(1).
@@ -26,6 +26,24 @@ $$
 
 [Proof](EvolvingBeavers/README.md) · [Arbitrary jumps](EvolvingBeavers/Jumps.md) · [Lean](EvolvingBeavers/ConstantAdvice.lean#L1182)
 
+### Runtime vs. output
+
+In one optimal language, these bounds hold for **the same set of halting programs**.
+
+| Given | Advice needed for the next record |
+|---|---|
+| Longest runtime | $O(1)$ for every $n$ |
+| Largest integer printed | $\Omega(\log n)$ infinitely often, even for an upper bound |
+| Largest integer printed and $n$ | $O(1)$ for every $n$ |
+
+[Construction](EvolvingBeavers/OutputGap.md) · [Lean](EvolvingBeavers/OutputGap.lean#L1013)
+
+### Three choices
+
+No optimal clock works with just two possible hints at every length. **Three suffice** for one optimal abstract clock.
+
+[Proof and schedule theorem](EvolvingBeavers/Choices.md) · [Lean](EvolvingBeavers/Schedule.lean#L760)
+
 ---
 
-Verify both with `lake build` · Lean 4.19.0 · Standard library only
+Verify all results with `lake build` · Lean 4.19.0 · Standard library only

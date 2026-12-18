@@ -1,6 +1,6 @@
 # Evolving Beavers
 
-[Lean proof](ConstantAdvice.lean#L1182) · [Arbitrary jumps](Jumps.md)
+[Lean proof](ConstantAdvice.lean#L1182) · [Runtime vs. output](OutputGap.md) · [Three choices](Choices.md) · [Arbitrary jumps](Jumps.md)
 
 Suppose you know the longest time any halting program of at most $n$ bits can run. How much extra information do you need to determine the record when programs get one more bit?
 
@@ -34,9 +34,29 @@ Given a positive record $p$, search for the shortest program that halts at exact
 
 Both numbers in the hint are bounded. Their values can depend on $n$ and need not be computable. The decoder may run forever on a wrong hint. The theorem bounds the amount of information, with no guarantee of a fast answer.
 
+## Runtime vs. output
+
+A runtime record of 100 tells you that every program of the allowed length that will ever halt has done so by step 100. A maximum output of 100 gives no such deadline. A program might spend a million steps computing the number 7.
+
+This difference matters even when we use **exactly the same halting programs** for both records. For one optimal printer, knowing the largest number printed can leave us needing at least $\lfloor\log_2 n\rfloor-2$ extra bits just to give an upper bound on the next maximum. This happens infinitely often. Give the decoder $n$ as well, and a constant number of bits suffices for the exact answer for every optimal printer.
+
+[How the construction works](OutputGap.md) · [Lean proof](OutputGap.lean#L1013)
+
+## Three choices
+
+How small can the set of hints be? Imagine a decoder with two buttons. At each length, someone who knows the answer gets to press the better button. Even if the decoder also knows $n$, there will be lengths where neither button produces a large enough number.
+
+With **three buttons**, there is an optimal clock for which one button always gives the exact next runtime, even without $n$. The correct button can change at every step. Three choices fit in two bits.
+
+The [schedule theorem](Choices.md) also covers a changing number of buttons. Alternating between one and five works for some optimal clock. Alternating between one and four fails for every optimal clock.
+
+[Three-choice construction](ThreeChoices.lean#L921) · [Schedule theorem in Lean](Schedule.lean#L723)
+
 ## Model and verification
 
 The language must support testing whether a program halts at a given step. It must also be able to turn any effective prefix-free description of a number $x$ into a program that runs for at least $x$ steps, with constant overhead in program length. Printing $x$ symbols one at a time suffices.
+
+The clocks in the two constructions assign timestamps to halts. Given a program and a proposed time, a finite test checks whether it halts at that time. The three-choice minimum concerns this abstract model. The proof leaves the minimum for a particular physical instruction set open.
 
 Lean includes an [explicit optimal example](OptimalClock.lean#L538), a [decoder](ConstantAdvice.lean#L1122) in the [binary tape model](BitMachines.lean#L1136), and the [conditional complexity bound](JumpCost.lean#L1051). Run this from the repository root.
 
