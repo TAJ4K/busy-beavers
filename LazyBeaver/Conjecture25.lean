@@ -3,7 +3,7 @@ import Std
 /-!
 # The Lazy Beaver counterexample to Aaronson's Conjecture 25
 
-Lean 4.19.0 · `lean LazyBeaver.lean`
+Lean 4.19.0 · `lean LazyBeaver/Conjecture25.lean`
 The main statement and proof are in the last section.
 
 1. Finite counting

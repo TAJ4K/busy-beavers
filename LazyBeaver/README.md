@@ -1,5 +1,7 @@
 # A counterexample to Aaronson’s Conjecture 25
 
+[Lean proof](Conjecture25.lean#L925) · [Two-state example](Conjecture25.lean#L479)
+
 **How many different running times can a collection of machines produce?** A machine can have hundreds of instructions and stop after reading the first one. Changing an unused instruction can give us a different machine, yet the running time stays at one step.
 
 Here’s the surprising part. For a large enough number of states, **there are more different one-step machines than there are possible running times for all machines of that size**. The gap grows faster than any fixed power of the number of states.
@@ -135,8 +137,8 @@ The 11 comes from $(16/15)^{11}>2$. Put $m=\lfloor n/L\rfloor$. At the stated th
 
 ## Verify
 
-Lean 4.19.0, standard library only.
+Run this from the repository root with Lean 4.19.0.
 
 ```sh
-lean LazyBeaver.lean
+lake build LazyBeaver
 ```

@@ -1,0 +1,10 @@
+name = "busy-beavers"
+defaultTargets = ["LazyBeaver", "EvolvingBeavers"]
+
+[[lean_lib]]
+name = "LazyBeaver"
+globs = ["LazyBeaver.+"]
+
+[[lean_lib]]
+name = "EvolvingBeavers"
+globs = ["EvolvingBeavers.+"]
