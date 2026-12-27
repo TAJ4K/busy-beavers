@@ -1,5 +1,5 @@
 name = "busy-beavers"
-defaultTargets = ["LazyBeaver", "EvolvingBeavers"]
+defaultTargets = ["LazyBeaver", "EvolvingBeavers", "BlankingBeavers"]
 
 [[lean_lib]]
 name = "LazyBeaver"
@@ -8,3 +8,8 @@ globs = ["LazyBeaver.+"]
 [[lean_lib]]
 name = "EvolvingBeavers"
 globs = ["EvolvingBeavers.+"]
+
+[[lean_lib]]
+name = "BlankingBeavers"
+globs = ["BlankingBeavers.+"]
+leanOptions = { warningAsError = true }

@@ -44,6 +44,19 @@ No optimal clock works with just two possible hints at every length. **Three suf
 
 [Proof and schedule theorem](EvolvingBeavers/Choices.md) · [Lean](EvolvingBeavers/Schedule.lean#L760)
 
+## Blanking Beavers
+
+How long can a machine run before its tape is blank again? Two lower bounds for [Nick Drozd’s search problems](https://nickdrozd.github.io/2026/10/20/blanking-beavers-results-and-open-problems.html) are
+
+$$
+\mathrm{BLB}(2,5)>10^{7422},\qquad
+\mathrm{BLB}(6,2)>10\uparrow\uparrow85.
+$$
+
+Both machines return to blank exactly once. The first has a [7,423-digit step count](BlankingBeavers/FiveColors/score.txt). The second takes more steps than a tower of 85 tens.
+
+[All five machines](BlankingBeavers/README.md) · [Two states](BlankingBeavers/FiveColors/README.md) · [Six states](BlankingBeavers/Six/README.md) · [Lean](BlankingBeavers/Results.lean)
+
 ---
 
 Verify all results with `lake build` · Lean 4.19.0 · Standard library only
