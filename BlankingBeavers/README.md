@@ -2,7 +2,9 @@
 
 Start a Turing machine on an all-zero tape. Suppose it writes a mark on step one. When does the tape first become blank again? Count from the start, including the step that erases the final mark. The head can be anywhere. Write $\mathrm{BLB}(s,c)$ for the longest such first return with $s$ states and $c$ symbols, including zero.
 
-These five tables give **lower bounds**. Lean proves for each table that the tape stays nonblank at every positive time before the stated return. All upper bounds below apply to the individual machines. The exact maxima remain open.
+These five tables give **lower bounds**. Lean proves for each table that the tape stays nonblank at every positive time before the stated return. All upper bounds below apply to the individual machines. The exact maxima for these five cases remain open.
+
+For four states and two symbols, the [optional standalone project](../BlankFour/README.md) proves the exact maximum of **32,779,477** steps and lists every possible nontrivial first return.
 
 ## Two search problems
 

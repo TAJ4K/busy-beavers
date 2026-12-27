@@ -1,0 +1,5 @@
+/.lake/
+/.tools/
+__pycache__/
+*.pyc
+/lake-manifest.json

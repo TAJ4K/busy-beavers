@@ -46,7 +46,21 @@ No optimal clock works with just two possible hints at every length. **Three suf
 
 ## Blanking Beavers
 
-How long can a machine run before its tape is blank again? Two lower bounds for [Nick Drozd’s search problems](https://nickdrozd.github.io/2026/10/20/blanking-beavers-results-and-open-problems.html) are
+How long can a machine run before its tape is blank again?
+
+### Four states, two symbols
+
+$$
+\mathrm{BLB}(4,2)=32{,}779{,}477.
+$$
+
+Lean proves that [Nick Drozd’s machine](https://nickdrozd.github.io/2021/07/11/self-cleaning-turing-machine.html) attains the maximum and is unique up to reflection and renaming states. The next best first return takes 66,345 steps. The proof covers all four-state binary machines and answers [Drozd’s first proof problem](https://nickdrozd.github.io/2026/10/20/blanking-beavers-results-and-open-problems.html).
+
+[Standalone project](BlankFour/README.md) · [Proof guide](BlankFour/PROOF.md) · [All 148 nontrivial scores](BlankFour/Witnesses.csv) · [Lean](BlankFour/BlankFour.lean#L90)
+
+### Longer runs
+
+Two lower bounds for [Drozd’s search problems](https://nickdrozd.github.io/2026/10/20/blanking-beavers-results-and-open-problems.html) are
 
 $$
 \mathrm{BLB}(2,5)>10^{7422},\qquad
@@ -59,4 +73,4 @@ Both machines return to blank exactly once. The first has a [7,423-digit step co
 
 ---
 
-Verify all results with `lake build` · Lean 4.19.0 · Standard library only
+Verify the main library with `lake build` · [Optional four-state check](BlankFour/README.md#check-the-proof) · Lean 4.19.0 · Standard library only

@@ -1,0 +1,6 @@
+name = "blankfour"
+version = "1.0.0"
+defaultTargets = ["BlankFour"]
+
+[[lean_lib]]
+name = "BlankFour"
